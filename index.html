@@ -1,0 +1,464 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> Secret </title>
+<link href="https://fonts.google.com/share?selection.family=Cute+Font|Indie+Flower" />
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body, html {
+    margin: 0;
+    height: 100%;
+    background: #eaf6ff;
+}
+
+section {
+    display: none;
+    height: 100vh;
+}
+
+#page1 {
+    position: relative; /* supaya anak absolute posisinya relatif sini */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #87cefa;
+    color: white;
+    overflow: hidden; /* sembunyikan gambar yang jatuh di luar */
+    height: 100vh;
+}
+
+.falling-container {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; /* supaya klik bisa ke elemen bawah */
+    overflow: visible;
+}
+
+.falling-img {
+    position: absolute;
+    top: -50px;
+    width: 100px;  /* ukuran gambar jatuh */
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    z-index: 1;
+    
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.7;
+    }
+}
+
+.logo {
+  width: 160px;
+  height: 160px;
+  background: white;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #87cefa;
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  z-index: 10;
+  position: relative;
+}
+
+.start-text {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  cursor: default;
+  z-index: 10;
+  position: relative;
+}
+
+.blink {
+    animation: blinkText 1.5s infinite;
+}
+
+@keyframes blinkText {
+    0% {opacity: 1;}
+    50% {opacity: 0;}
+    100% {opacity: 1;}
+}
+
+#page2 {
+    background: #f2f9ff;
+}
+
+.header {
+    background: #87cefa;
+    color: white;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between; /* agar h1 di kiri, gambar di kanan */
+  align-items: center;            /* supaya sejajar vertikal */
+  padding: 0 15px;                /* optional, agar ada jarak kiri kanan */
+}
+
+.header-icon {
+  width: 30px;  /* sesuaikan ukuran */
+  height: 30px;
+  cursor: pointer; /* opsional */
+}
+
+.line-page {
+  background: #f7f7f7;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.line-header {
+  background: #87cefa;
+  color: white;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.header-icon {
+  width: 32px;
+  height: 32px;
+  cursor: pointer; /* kalau mau cursor pointer */
+  object-fit: contain;
+}
+
+.line-header h2 {
+  margin: 0; /* hilangkan margin default */
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* SEARCH */
+.search-box {
+  padding: 10px;
+  background: #f0f0f0;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* CHAT LIST */
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: #fdfdfd;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+/* SPECIAL CHAT */
+.chat-item.special {
+  background: #e8f6ff;
+}
+
+/* AVATAR */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.avatar.default {
+  background: #87cefa;
+}
+
+/* CHAT INFO */
+.chat-info {
+  flex: 1;
+}
+
+.chat-info h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chat-info p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: gray;
+}
+
+/* DATE */
+.chat-date {
+  font-size: 0.75rem;
+  color: gray;
+}
+
+#page3 {
+    display: flex;
+    flex-direction: column;
+    background: #f2f9ff;
+}
+
+.chat-header {
+  background: #87cefa;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.back {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 15px;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+
+.from-them {
+  background: white;
+}
+
+.from-me {
+  background: #87cefa;
+  color: white;
+  margin-left: auto;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: white;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+
+</style>
+</head>
+<body>
+<section id="page1">
+    <div class="logo">LINE</div>
+    <div class="start-text blink" onclick="showPage('page2')">
+        Press to Start
+    </div>
+    <div class="falling-container"></div>
+</section>
+
+<section id="page2" class="line-page">
+
+  <!-- HEADER -->
+  <div class="line-header">
+    <h2>Obrolan</h2>
+    <img src="img/download.png" alt="Icon" class="header-icon" />
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="Cari">
+  </div>
+
+  <!-- CHAT LIST -->
+  <div class="chat-list">
+
+    <!-- SPECIAL CHAT (PALING ATAS) -->
+    <div class="chat-item special" onclick="showPage('page3')">
+      <img src="img/jisung — ★!.jpeg" class="avatar">
+      <div class="chat-info">
+        <h4>Jisung 💙 </h4>
+        <p>heyy, happy level up day!!💕</p>
+      </div>
+      <span class="chat-date">15/12</span>
+    </div>
+
+    <!-- NORMAL CHATS -->
+    <div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>happy birthdayy yaaa💕💕</p>
+  </div>
+  <span class="chat-date">14/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>happy level up day!!</p>
+  </div>
+  <span class="chat-date">14/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>hbd alyaa</p>
+  </div>
+  <span class="chat-date">13/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>happy birthdayy</p>
+  </div>
+  <span class="chat-date">13/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>eh ulang tahun yaa?</p>
+  </div>
+  <span class="chat-date">12/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>alya</p>
+  </div>
+  <span class="chat-date">12/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>wish you all the best💕</p>
+  </div>
+  <span class="chat-date">11/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>good luck for u...</p>
+  </div>
+  <span class="chat-date">11/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>semoga diberikan kemudahan dal...</p>
+  </div>
+  <span class="chat-date">10/12</span>
+</div>
+
+<div class="chat-item">
+  <div class="avatar default"></div>
+  <div class="chat-info">
+    <h4>user</h4>
+    <p>semangat terus kuliahnya...</p>
+  </div>
+  <span class="chat-date">10/12</span>
+</div>
+
+  </div>
+</section>
+
+<section id="page3">
+  <div class="chat-header">
+    <span class="back" onclick="showPage('page2')">←</span>
+    My Favorite Person
+  </div>
+
+  <div class="chat-body">
+    <div class="bubble from-them">heyy, happy level up day!!💕, May your birthday be as sweet as you are, 
+        i feel the world is better with you in it. </div>
+    <div class="bubble from-them">May your dreams come true. may your day be filled with joy and laughter. You deserve all the happiness in the world.</div>
+    <div class="bubble from-them">Study hard, my love! I'm always here for you.</div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" placeholder="Type a message…">
+  </div>
+</section>
+<script>
+
+const fallingContainer = document.querySelector('.falling-container');
+const images = [
+  'img/snoopy1.png',
+  'img/snoopy2.png',
+  'img/snoopy3.png',
+  'img/snn.png',
+  'img/snoopy5.png',
+];
+
+function createFallingImage() {
+    const img = document.createElement('img');
+    img.src = images[Math.floor(Math.random() * images.length)];
+    img.classList.add('falling-img');
+    img.style.left = Math.random() * 90 + 'vw';
+    const duration = 5 + Math.random() * 5;
+    img.style.animationDuration = duration + 's';
+    fallingContainer.appendChild(img);
+    setTimeout(() => { img.remove(); }, duration * 1000);
+}
+
+setInterval(createFallingImage, 300);
+
+function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'flex';
+}
+
+showPage('page1');
+</script>
+</body>
+</html>
